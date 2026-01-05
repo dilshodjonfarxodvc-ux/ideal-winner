@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Ichimlik tanlash</title>
+</head>
+<body>
+
+  <h3>Ichimliklar ro'yhati:</h3>
+  <ol>
+    <li>Iliq Suv</li>
+    <li>Sovuq suv</li>
+    <li>Gazli suv</li>
+    <li>Qanoq suv</li>
+    <li>Muzdek suz</li>
+  </ol>
+
+  <p>Ichimlik raqamini kiriting, tugmani bosing.</p>
+
+  <input type="number" id="drinkNumber">
+  <button id="selectBtn">Tanlamoq</button>
+
+  <p><strong>Sizning tanlovingiz:</strong> <span id="result"></span></p>
+
+  <script>
+    const drinks = ["Iliq suv", "Sovuq suv", "Gazli suv", "Qaynoq suv", "Muzdek suv"];
+
+    const input = document.getElementById("drinkNumber");
+    const button = document.getElementById("selectBtn");
+    const result = document.getElementById("result");
+
+    button.addEventListener("click", () => {
+      const index = input.value - 1;
+
+      if (index >= 0 && index < drinks.length) {
+        result.textContent = drinks[index];
+      } else {
+        result.textContent = "Noto‘g‘ri raqam kiritildi!";
+      }
+    });
+  </script>
+
+</body>
+</html>

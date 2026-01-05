@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Rang O‘zgartirish</title>
+  <style>
+    .green {
+      color: blue;
+    }
+    .red {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>
+    <span id="word1">Assalomu alaykum!</span>
+  </h1>
+  <span id="word2">Quyidagi tugmalarni bossangiz textlarning ranglari uzgaradi</span>
+   <br><br>
+  <button id="btn1">Meni bosing</button>
+  <button id="btn2">Meni ham bosing</button>
+
+  <script>
+    const word1 = document.getElementById("word1");
+    const word2 = document.getElementById("word2");
+
+    document.getElementById("btn1").addEventListener("click", () => {
+      word1.classList.add("green");
+    });
+
+    document.getElementById("btn2").addEventListener("click", () => {
+      word2.classList.add("red");
+    });
+  </script>
+
+</body>
+</html>

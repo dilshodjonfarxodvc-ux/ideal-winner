@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Qo‘shish va O‘chirish</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    button {
+      margin: 5px;
+      padding: 6px 10px;
+    }
+    p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <p>Documentga yangi tugma qo‘shishlik uchun quyidagi tugmani bosing:</p>
+
+  <button id="addBtn">Yangi tugma</button>
+  <button id="addP">Yangi paragraf</button>
+  <button id="removeP">Paragrafni o‘chirish</button>
+
+  <hr>
+
+  <div id="buttonsBox"></div>
+  <div id="paragraphsBox"></div>
+
+  <script>
+    const buttonsBox = document.getElementById("buttonsBox");
+    const paragraphsBox = document.getElementById("paragraphsBox");
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const btn = document.createElement("button");
+      btn.textContent = "Yangi tugma";
+      buttonsBox.appendChild(btn);
+    });
+
+    document.getElementById("addP").addEventListener("click", () => {
+      const p = document.createElement("p");
+      p.textContent = "New paragraf";
+      paragraphsBox.appendChild(p);
+    });
+
+    document.getElementById("removeP").addEventListener("click", () => {
+      if (paragraphsBox.lastElementChild) {
+        paragraphsBox.removeChild(paragraphsBox.lastElementChild);
+      }
+    });
+  </script>
+
+</body>
+</html>

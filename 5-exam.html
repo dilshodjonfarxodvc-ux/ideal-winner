@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScriptda pop-up boxlar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScriptda pop-up boxlar</h2>
+
+  <button onclick="showAlert()">Alert</button>
+  <button onclick="showConfirm()">Confirmation</button>
+  <button onclick="showPrompt()">Prompt</button>
+
+  <p id="result"></p>
+
+  <script>
+    function showAlert() {
+      alert("Assalomu alaykum yangi ishtirokchi");
+    }
+
+    function showConfirm() {
+      const answer = confirm("Davom etishni xohlaysizmi?");
+      if (answer) {
+        document.getElementById("result").textContent =
+          "Siz davom ettirishni bosdingiz";
+      } else {
+        document.getElementById("result").textContent =
+          "Siz Cancelni bosdingiz";
+      }
+    }
+
+    function showPrompt() {
+      const name = prompt("Ismingizni kiriting:");
+      if (name) {
+        document.getElementById("result").textContent =
+          "Salom, " + name + " !";
+      } else {
+        document.getElementById("result").textContent =
+          "Ism kiritilmadi";
+      }
+    }
+  </script>
+
+</body>
+</html>
